@@ -250,7 +250,7 @@ function renderIndexPage(posts, canonicalRoot) {
         <span class="guide-read">Read post · ${escapeHtml(post.readTime)} <span aria-hidden="true">↗</span></span>
       </a>`).join('\n')}\n    </div>`
     : `<div class="blog-empty">
-      <p>No posts published yet — engineering write-ups coming soon.</p>
+      <p>No posts published yet. Engineering write-ups coming soon.</p>
       <p><a class="button button-secondary" href="../">Back to portfolio <span aria-hidden="true">←</span></a></p>
     </div>`;
 
