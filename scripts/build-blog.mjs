@@ -199,7 +199,7 @@ function renderPostPage(post, canonicalRoot) {
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#f7f6f0">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'self'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com/cdn-cgi/rum; base-uri 'self'; object-src 'none'">
   <link rel="canonical" href="${canonical}">
   <meta property="og:site_name" content="Prakhar Pandey">
   <meta property="og:title" content="${escapeHtml(post.title)} — Prakhar Pandey">
@@ -234,6 +234,7 @@ function renderPostPage(post, canonicalRoot) {
     </footer>
   </main>
   ${siteFooter('../', year)}
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"af741668e5cf4840bc7b0750088748c9"}'></script>
 </body>
 </html>
 `;
@@ -263,7 +264,7 @@ function renderIndexPage(posts, canonicalRoot) {
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#f7f6f0">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'self'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com/cdn-cgi/rum; base-uri 'self'; object-src 'none'">
   <link rel="canonical" href="${canonical}">
   <meta property="og:site_name" content="Prakhar Pandey">
   <meta property="og:title" content="Blog — Prakhar Pandey">
@@ -291,6 +292,7 @@ function renderIndexPage(posts, canonicalRoot) {
     ${content}
   </main>
   ${siteFooter('../', '2026')}
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"af741668e5cf4840bc7b0750088748c9"}'></script>
 </body>
 </html>
 `;
