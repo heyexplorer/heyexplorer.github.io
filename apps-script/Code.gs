@@ -6,7 +6,6 @@ const DAILY_ACCEPTED_STATE_KEY = 'DAILY_ACCEPTED_STATE';
 const EMAIL_THROTTLE_LIMIT = 3;
 const EMAIL_THROTTLE_TTL_SECONDS = 60 * 60;
 const MESSAGES_SHEET_NAME = 'Messages';
-const PUBLIC_CONTACT_EMAIL = 'sakshampandey15900@gmail.com';
 const MAX_TOKEN_LENGTH = 16384;
 const MAX_NAME_LENGTH = 120;
 const MAX_EMAIL_LENGTH = 254;
@@ -510,6 +509,10 @@ function renderJson(status) {
 function renderStatus(status, siteUrl) {
   const copy = statusCopy(status);
   const returnUrl = escapeHtml(siteUrl.replace(/\/+$/, '') + '/#contact');
+  const publicEmail = PropertiesService.getScriptProperties().getProperty('PUBLIC_CONTACT_EMAIL') || '';
+  const emailLink = isEmail(publicEmail)
+    ? '<p><a href="mailto:' + escapeHtml(publicEmail) + '" target="_top">Email directly</a></p>'
+    : '';
   const html = '<!doctype html><html lang="en"><head><meta charset="utf-8">' +
     '<meta name="viewport" content="width=device-width,initial-scale=1">' +
     '<title>' + escapeHtml(copy.heading) + '</title>' +
@@ -519,7 +522,7 @@ function renderStatus(status, siteUrl) {
     '<main><h1>' + escapeHtml(copy.heading) + '</h1>' +
     '<p>' + escapeHtml(copy.detail) + '</p>' +
     '<p><a href="' + returnUrl + '" target="_top">Return to the website</a></p>' +
-    '<p><a href="mailto:' + PUBLIC_CONTACT_EMAIL + '" target="_top">Email directly</a></p>' +
+    emailLink +
     '</main></body></html>';
   return HtmlService.createHtmlOutput(html).setTitle(copy.heading);
 }

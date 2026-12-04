@@ -14,7 +14,7 @@ function createHarness(options = {}) {
     RECAPTCHA_PROJECT_ID: 'project-id',
     RECAPTCHA_SITE_KEY: 'recaptcha-site-key',
     SPREADSHEET_ID: 'sheet-id',
-    NOTIFY_EMAIL: 'sakshampandey15900@gmail.com',
+    NOTIFY_EMAIL: 'owner@example.com',
     SITE_URL: 'https://heyexplorer.github.io/',
     ALLOWED_HOSTNAME: 'heyexplorer.github.io',
     ...(options.properties || {}),
@@ -145,7 +145,7 @@ test('accepts valid submission, saves to Messages sheet, and emails notification
   assert.equal(h.rows.length, 1);
   assert.equal(h.rows[0][7], 'MAIL_SENT');
   assert.equal(h.sentEmails.length, 1);
-  assert.equal(h.sentEmails[0].to, 'sakshampandey15900@gmail.com');
+  assert.equal(h.sentEmails[0].to, 'owner@example.com');
 });
 
 test('escapes spreadsheet formula prefixes and rejects honeypot / hostname mismatch', () => {

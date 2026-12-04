@@ -25,7 +25,7 @@ Add a `.md` file to [blog/](blog/README.md) with `title`, `date`, `category`, an
 
 ## Contact Form (Free: reCAPTCHA + Google Sheet DB + Email Alerts)
 
-The contact form stays safely disabled (with the direct `mailto:sakshampandey15900@gmail.com` link active) until you configure `site/contact-config.js`.
+The contact form stays safely disabled (with the direct email link active) until you configure `site/contact-config.js`.
 
 1. Follow [apps-script/README.md](apps-script/README.md) to set up:
    - Google Cloud **reCAPTCHA Enterprise Checkbox** key (`ALLOWED_HOSTNAME=heyexplorer.github.io`)

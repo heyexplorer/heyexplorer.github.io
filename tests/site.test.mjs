@@ -19,7 +19,7 @@ test('local page links and assets resolve, without publishing private info', asy
     assert.ok(html.includes(`id="${anchor}"`), anchor);
   }
   assert.ok([...html.matchAll(/class="guide"/g)].length >= 4);
-  assert.doesNotMatch(html, /6386673150|SPREADSHEET_ID|RECAPTCHA_API_KEY/);
+  assert.doesNotMatch(html, /\+91[\s-]?\d{10}|SPREADSHEET_ID|RECAPTCHA_API_KEY/);
   const bytes = await readFile(new URL('assets/cv-one-page.pdf', root));
   assert.equal(bytes.subarray(0, 4).toString(), '%PDF');
 });
