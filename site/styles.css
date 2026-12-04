@@ -188,6 +188,8 @@ a.guide:hover h3 { text-decoration:underline; text-underline-offset:5px; }
 .privacy-page p,.privacy-page li { font-size:14px; color:var(--muted); margin:10px 0; }
 .privacy-page a { text-decoration:underline; }
 .writing-more { margin-top:28px; display:flex; justify-content:flex-end; }
+.blog-empty { border-top:1px solid var(--ink); padding-top:28px; max-width:520px; }
+.blog-empty p { color:var(--muted); margin-bottom:20px; }
 .blog-article { padding-block:58px 86px; max-width:760px; }
 .blog-back { font-size:13px; color:var(--green); margin-bottom:28px; }
 .blog-back a:hover { text-decoration:underline; }

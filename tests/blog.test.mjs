@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFile, stat } from 'node:fs/promises';
+import { readFile } from 'node:fs/promises';
 import { parseFrontmatter, markdownToHtml } from '../scripts/build-blog.mjs';
 import { test } from './_harness.mjs';
 
@@ -36,15 +36,11 @@ print("hi")
   assert.ok(html.includes('<pre><code class="language-python">print(&quot;hi&quot;)</code></pre>'));
 });
 
-test('generated blog index and starter posts exist with valid local asset links', async () => {
+test('blog index renders cleanly with zero posts and keeps valid navigation links', async () => {
   const blogRoot = new URL('../site/blog/', import.meta.url);
   const indexHtml = await readFile(new URL('index.html', blogRoot), 'utf8');
   assert.match(indexHtml, /Engineering notes\./);
-  for (const slug of ['cutting-auth-latency-under-50ms.html', 'haproxy-lua-edge-auth.html']) {
-    assert.ok(indexHtml.includes(`href="${slug}"`));
-    const postHtml = await readFile(new URL(slug, blogRoot), 'utf8');
-    assert.ok(postHtml.includes('../styles.css'));
-    assert.ok(postHtml.includes('../theme.js'));
-    assert.ok((await stat(new URL(slug, blogRoot))).isFile());
-  }
+  assert.ok(indexHtml.includes('../styles.css'));
+  assert.ok(indexHtml.includes('../theme.js'));
+  assert.match(indexHtml, /No posts published yet/);
 });

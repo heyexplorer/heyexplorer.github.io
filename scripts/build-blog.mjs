@@ -165,7 +165,7 @@ function siteHeader(prefix) {
     <nav aria-label="Main navigation">
       <a href="${prefix}#work">Work</a>
       <a href="${prefix}#experience">Experience</a>
-      <a href="${prefix}#writing">Writing</a>
+      <a href="${prefix}#achievements">Achievements</a>
       <a href="${prefix}blog/">Blog</a>
       <a href="${prefix}#contact">Contact</a>
     </nav>
@@ -241,12 +241,17 @@ function renderPostPage(post, canonicalRoot) {
 
 function renderIndexPage(posts, canonicalRoot) {
   const canonical = `${canonicalRoot}blog/`;
-  const cards = posts.map(post => `        <a class="guide" href="${post.slug}.html">
-          <span class="guide-category">${escapeHtml(post.category)} · ${escapeHtml(formatDisplayDate(post.date))}</span>
-          <h3>${escapeHtml(post.title)}</h3>
-          <p>${escapeHtml(post.summary)}</p>
-          <span class="guide-read">Read post · ${escapeHtml(post.readTime)} <span aria-hidden="true">↗</span></span>
-        </a>`).join('\n');
+  const content = posts.length
+    ? `<div class="guide-grid">\n${posts.map(post => `      <a class="guide" href="${post.slug}.html">
+        <span class="guide-category">${escapeHtml(post.category)} · ${escapeHtml(formatDisplayDate(post.date))}</span>
+        <h3>${escapeHtml(post.title)}</h3>
+        <p>${escapeHtml(post.summary)}</p>
+        <span class="guide-read">Read post · ${escapeHtml(post.readTime)} <span aria-hidden="true">↗</span></span>
+      </a>`).join('\n')}\n    </div>`
+    : `<div class="blog-empty">
+      <p>No posts published yet — engineering write-ups coming soon.</p>
+      <p><a class="button button-secondary" href="../">Back to portfolio <span aria-hidden="true">←</span></a></p>
+    </div>`;
 
   return `<!doctype html>
 <html lang="en">
@@ -261,13 +266,13 @@ function renderIndexPage(posts, canonicalRoot) {
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'self'; object-src 'none'">
   <link rel="canonical" href="${canonical}">
   <meta property="og:site_name" content="Prakhar Pandey">
-  <meta property="og:title" content="Writing — Prakhar Pandey">
+  <meta property="og:title" content="Blog — Prakhar Pandey">
   <meta property="og:description" content="Engineering notes on authentication infrastructure, low-latency backends, HAProxy, and distributed systems.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="${canonical}">
   <meta property="og:image" content="${canonicalRoot}assets/social-card.png">
   <meta name="twitter:card" content="summary_large_image">
-  <title>Writing | Prakhar Pandey</title>
+  <title>Blog | Prakhar Pandey</title>
   <link rel="icon" href="../favicon.svg?v=20261204" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <link rel="preload" href="../fonts/newsreader-regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -279,13 +284,11 @@ function renderIndexPage(posts, canonicalRoot) {
   ${siteHeader('../')}
   <main id="main" class="section wrap">
     <div class="section-heading">
-      <p class="eyebrow">Writing</p>
+      <p class="eyebrow">Blog</p>
       <h1>Engineering notes.</h1>
       <p>Deep dives on authentication architecture, latency optimization, proxies, and backend systems.</p>
     </div>
-    <div class="guide-grid">
-${cards}
-    </div>
+    ${content}
   </main>
   ${siteFooter('../', '2026')}
 </body>
@@ -293,13 +296,25 @@ ${cards}
 `;
 }
 
-function renderHomepageCards(posts) {
-  return posts.slice(0, 4).map(post => `        <a class="guide" href="blog/${post.slug}.html">
+function renderHomepageSection(posts) {
+  if (!posts.length) return '';
+  const cards = posts.slice(0, 4).map(post => `        <a class="guide" href="blog/${post.slug}.html">
           <span class="guide-category">${escapeHtml(post.category)} · ${escapeHtml(formatDisplayDate(post.date))}</span>
           <h3>${escapeHtml(post.title)}</h3>
           <p>${escapeHtml(post.summary)}</p>
           <span class="guide-read">Read post · ${escapeHtml(post.readTime)} <span aria-hidden="true">↗</span></span>
         </a>`).join('\n');
+  return `    <section class="section wrap" id="writing" aria-labelledby="writing-title">
+      <div class="section-heading">
+        <p class="eyebrow">Writing</p>
+        <h2 id="writing-title">Engineering notes.</h2>
+        <p>Write-ups on authentication infrastructure, proxy edge logic, and keeping backend tail latency low.</p>
+      </div>
+      <div class="guide-grid">
+${cards}
+      </div>
+      <p class="writing-more"><a class="text-link" href="blog/">All blog posts <span aria-hidden="true">→</span></a></p>
+    </section>\n`;
 }
 
 export async function buildBlog() {
@@ -338,12 +353,13 @@ export async function buildBlog() {
     await writeFile(join(siteBlogDir, `${post.slug}.html`), renderPostPage(post, canonicalRoot));
   }
 
-  const startMarker = '<!-- BLOG_POSTS:START -->';
-  const endMarker = '<!-- BLOG_POSTS:END -->';
+  const startMarker = '<!-- BLOG_SECTION:START -->';
+  const endMarker = '<!-- BLOG_SECTION:END -->';
   if (indexHtml.includes(startMarker) && indexHtml.includes(endMarker)) {
+    const sectionHtml = renderHomepageSection(posts);
     const updatedIndex = indexHtml.replace(
-      /<!-- BLOG_POSTS:START -->[\s\S]*?<!-- BLOG_POSTS:END -->/,
-      `${startMarker}\n${renderHomepageCards(posts)}\n        ${endMarker}`
+      /<!-- BLOG_SECTION:START -->[\s\S]*?<!-- BLOG_SECTION:END -->/,
+      sectionHtml ? `${startMarker}\n${sectionHtml}    ${endMarker}` : `${startMarker}\n    ${endMarker}`
     );
     await writeFile(indexHtmlPath, updatedIndex);
   }
