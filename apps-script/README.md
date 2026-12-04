@@ -6,7 +6,7 @@ This web app accepts the static portfolio site's native `application/x-www-form-
 
 1. Create a Google Cloud project (e.g., `portfolio-contact`) and enable **reCAPTCHA Enterprise API** (no billing account needed for up to 10,000 assessments/month).
 2. Create a **Website / Challenge (v2) / Checkbox** key under reCAPTCHA Enterprise (`I'm not a robot` checkbox).
-   - Allowed domain: `prakharpandey999.github.io` (keep domain verification enabled).
+   - Allowed domain: `heyexplorer.github.io` (keep domain verification enabled).
    - Copy the **Site Key / Key ID** (public).
 3. In Google Cloud **APIs & Services → Credentials**, create an **API Key**:
    - Application restrictions: **None** (Apps Script calls Google server-to-server).
@@ -19,8 +19,8 @@ This web app accepts the static portfolio site's native `application/x-www-form-
    - `RECAPTCHA_SITE_KEY`: Public reCAPTCHA Enterprise Checkbox Key ID.
    - `SPREADSHEET_ID`: Private Google Sheet ID.
    - `NOTIFY_EMAIL`: Email address that receives notifications (e.g., `sakshampandey15900@gmail.com`).
-   - `SITE_URL`: `https://prakharpandey999.github.io/prkhr.github.io/`
-   - `ALLOWED_HOSTNAME`: `prakharpandey999.github.io`
+   - `SITE_URL`: `https://heyexplorer.github.io/prkhr.github.io/`
+   - `ALLOWED_HOSTNAME`: `heyexplorer.github.io`
 7. Run `setup()` once from the Apps Script editor and authorize access. It creates the `Messages` tab and initializes the 8 column headers.
 8. Deploy: **Deploy → New deployment → Web app**:
    - Execute as: **Me**

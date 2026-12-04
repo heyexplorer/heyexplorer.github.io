@@ -27,7 +27,7 @@ const HEADERS = [
 ];
 
 function doPost(e) {
-  let siteUrl = 'https://prakharpandey999.github.io/prkhr.github.io/';
+  let siteUrl = 'https://heyexplorer.github.io/prkhr.github.io/';
   let stage = 'configuration';
   try {
     const config = getConfig();

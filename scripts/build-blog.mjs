@@ -321,7 +321,7 @@ export async function buildBlog() {
   const indexHtmlPath = join(siteDir, 'index.html');
   const indexHtml = await readFile(indexHtmlPath, 'utf8');
   const canonicalMatch = indexHtml.match(/<link rel="canonical" href="([^"]+)"/);
-  const canonicalRoot = canonicalMatch ? canonicalMatch[1] : 'https://prakharpandey999.github.io/prkhr.github.io/';
+  const canonicalRoot = canonicalMatch ? canonicalMatch[1] : 'https://heyexplorer.github.io/prkhr.github.io/';
   const profileModifiedMatch = indexHtml.match(/"dateModified":\s*"([^"]+)"/);
   const homeLastmod = profileModifiedMatch ? profileModifiedMatch[1] : '2026-12-04T09:30:00Z';
 

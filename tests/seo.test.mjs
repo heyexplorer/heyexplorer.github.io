@@ -15,7 +15,7 @@ function metadata(html) {
 test('search identity, canonical, structured data and sharing metadata agree', async () => {
   const html = await readFile(new URL('index.html', site), 'utf8');
   const { canonical, graph } = metadata(html);
-  assert.ok(['https://prakharpandey999.github.io/prkhr.github.io/', 'https://prakharpandey999.github.io/', 'https://prkhr.me/'].includes(canonical));
+  assert.ok(['https://heyexplorer.github.io/prkhr.github.io/', 'https://heyexplorer.github.io/', 'https://prkhr.me/'].includes(canonical));
   assert.match(html, /<title>Prakhar Pandey \| Sr\. Software Engineer<\/title>/);
   assert.equal((html.match(/<h1\b/g) || []).length, 1);
   assert.ok(html.includes(`property="og:url" content="${canonical}"`));
@@ -68,7 +68,7 @@ test('domain activation and rollback update all canonical references and CNAME t
     await copyFile(new URL('../scripts/set-site-url.mjs', import.meta.url), join(temp, 'scripts/set-site-url.mjs'));
     const files = ['index.html', 'privacy.html', 'robots.txt', 'sitemap.xml'];
     for (const file of files) await copyFile(new URL(file, site), join(temp, 'site', file));
-    for (const host of ['prkhr.me', 'prakharpandey999.github.io/prkhr.github.io', 'prakharpandey999.github.io']) {
+    for (const host of ['prkhr.me', 'heyexplorer.github.io/prkhr.github.io', 'heyexplorer.github.io']) {
       execFileSync(process.execPath, [join(temp, 'scripts/set-site-url.mjs'), `https://${host}`]);
       const html = await readFile(join(temp, 'site/index.html'), 'utf8');
       assert.equal(metadata(html).canonical, `https://${host}/`);
