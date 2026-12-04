@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://heyexplorer.github.io/prkhr.github.io/sitemap.xml
+Sitemap: https://heyexplorer.github.io/sitemap.xml

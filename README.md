@@ -1,6 +1,6 @@
 # Prakhar Pandey — Portfolio & CV
 
-Plain HTML, CSS, and JavaScript portfolio and CV website for GitHub Pages (`https://heyexplorer.github.io/prkhr.github.io/`), with zero frontend build dependencies and \$0 hosting cost.
+Plain HTML, CSS, and JavaScript portfolio and CV website for GitHub Pages (`https://heyexplorer.github.io/`), with zero frontend build dependencies and \$0 hosting cost.
 
 ## Local preview, test & build
 

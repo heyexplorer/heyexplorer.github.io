@@ -19,7 +19,7 @@ This web app accepts the static portfolio site's native `application/x-www-form-
    - `RECAPTCHA_SITE_KEY`: Public reCAPTCHA Enterprise Checkbox Key ID.
    - `SPREADSHEET_ID`: Private Google Sheet ID.
    - `NOTIFY_EMAIL`: Email address that receives notifications (e.g., `sakshampandey15900@gmail.com`).
-   - `SITE_URL`: `https://heyexplorer.github.io/prkhr.github.io/`
+   - `SITE_URL`: `https://heyexplorer.github.io/`
    - `ALLOWED_HOSTNAME`: `heyexplorer.github.io`
 7. Run `setup()` once from the Apps Script editor and authorize access. It creates the `Messages` tab and initializes the 8 column headers.
 8. Deploy: **Deploy → New deployment → Web app**:

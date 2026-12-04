@@ -15,7 +15,7 @@ function createHarness(options = {}) {
     RECAPTCHA_SITE_KEY: 'recaptcha-site-key',
     SPREADSHEET_ID: 'sheet-id',
     NOTIFY_EMAIL: 'sakshampandey15900@gmail.com',
-    SITE_URL: 'https://heyexplorer.github.io/prkhr.github.io/',
+    SITE_URL: 'https://heyexplorer.github.io/',
     ALLOWED_HOSTNAME: 'heyexplorer.github.io',
     ...(options.properties || {}),
   }));
@@ -131,7 +131,7 @@ test('accepts valid submission, saves to Messages sheet, and emails notification
   const h = createHarness();
   const res = h.post();
   assert.equal(res.title, 'Message received');
-  assert.ok(res.html.includes('https://heyexplorer.github.io/prkhr.github.io/#contact'));
+  assert.ok(res.html.includes('https://heyexplorer.github.io/#contact'));
   assert.equal(h.rows.length, 1);
   assert.equal(h.rows[0][7], 'MAIL_SENT');
   assert.equal(h.sentEmails.length, 1);
