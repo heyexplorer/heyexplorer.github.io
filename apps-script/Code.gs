@@ -27,6 +27,7 @@ const HEADERS = [
 ];
 
 function doPost(e) {
+  const wantsJson = Boolean(e && e.parameter && e.parameter.response === 'json');
   let siteUrl = 'https://heyexplorer.github.io/';
   let stage = 'configuration';
   try {
@@ -46,17 +47,21 @@ function doPost(e) {
     const result = saveSubmission(form, recaptcha.hostname, config);
 
     if (result.duplicate) {
-      return renderStatus('duplicate', siteUrl);
+      return respond('duplicate', siteUrl, wantsJson);
     }
     if (result.rejected) {
-      return renderStatus('limited', siteUrl);
+      return respond('limited', siteUrl, wantsJson);
     }
-    return renderStatus(result.mailSent ? 'success' : 'saved', siteUrl);
+    return respond(result.mailSent ? 'success' : 'saved', siteUrl, wantsJson);
   } catch (error) {
     logContactFailure(stage, error);
     // Do not expose validation, configuration, or provider errors to the public.
-    return renderStatus('failure', siteUrl);
+    return respond('failure', siteUrl, wantsJson);
   }
+}
+
+function respond(status, siteUrl, wantsJson) {
+  return wantsJson ? renderJson(status) : renderStatus(status, siteUrl);
 }
 
 function contactFailure(code) {
@@ -484,7 +489,7 @@ function safeSheetValue(value) {
   return /^[=+\-@]/.test(text) ? "'" + text : text;
 }
 
-function renderStatus(status, siteUrl) {
+function statusCopy(status) {
   const messages = {
     success: { heading: 'Message received', detail: 'Thanks — your message was received.' },
     duplicate: { heading: 'Already received', detail: 'This message was already received.' },
@@ -492,7 +497,18 @@ function renderStatus(status, siteUrl) {
     limited: { heading: 'Please try again later', detail: 'The form is temporarily unavailable. Please try again later.' },
     failure: { heading: 'Unable to send', detail: 'We could not submit your message. Please try again later.' },
   };
-  const copy = messages[status] || messages.failure;
+  return messages[status] || messages.failure;
+}
+
+function renderJson(status) {
+  const copy = statusCopy(status);
+  return ContentService
+    .createTextOutput(JSON.stringify({ status: status, heading: copy.heading, detail: copy.detail }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function renderStatus(status, siteUrl) {
+  const copy = statusCopy(status);
   const returnUrl = escapeHtml(siteUrl.replace(/\/+$/, '') + '/#contact');
   const html = '<!doctype html><html lang="en"><head><meta charset="utf-8">' +
     '<meta name="viewport" content="width=device-width,initial-scale=1">' +

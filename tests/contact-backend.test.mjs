@@ -104,6 +104,16 @@ function createHarness(options = {}) {
         return { html, title: null, setTitle(t) { this.title = t; return this; } };
       },
     },
+    ContentService: {
+      MimeType: { JSON: 'JSON' },
+      createTextOutput(text) {
+        return {
+          text,
+          mimeType: null,
+          setMimeType(type) { this.mimeType = type; return this; },
+        };
+      },
+    },
   };
 
   vm.runInNewContext(code, sandbox, { filename: codePath });
@@ -167,4 +177,16 @@ test('deduplicates identical request_id and enforces email rate limit', () => {
     else assert.equal(res.title, 'Please try again later');
   }
   assert.equal(h.rows.length, 3);
+});
+
+test('returns ContentService JSON when response=json is requested', () => {
+  const h = createHarness();
+  const res = h.post({ response: 'json' });
+  assert.equal(res.mimeType, 'JSON');
+  const data = JSON.parse(res.text);
+  assert.equal(data.status, 'success');
+  assert.equal(data.heading, 'Message received');
+
+  const bot = h.post({ response: 'json', fax_number: 'bot' });
+  assert.equal(JSON.parse(bot.text).status, 'failure');
 });

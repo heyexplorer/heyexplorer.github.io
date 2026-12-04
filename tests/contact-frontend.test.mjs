@@ -5,22 +5,30 @@ import { test } from './_harness.mjs';
 
 const source = readFileSync(new URL('../site/main.js', import.meta.url), 'utf8');
 
-function app(config = {}, IntersectionObserver) {
+function app(config = {}, IntersectionObserver, fetchImpl) {
   const events = {};
   const scripts = [];
   const fields = new Map();
-  const nodes = new Map(['#send-message', '#form-status', '#year', '#request-id', '#recaptcha-container']
-    .map(id => [id, {
-      dataset: {},
-      textContent: '',
-      disabled: id === '#send-message',
-      value: '',
-      children: [],
-      replaceChildren(...children) { this.children = children; },
-      addEventListener: (type, callback) => { events[type] = callback; },
-    }]));
+  const nodes = new Map([
+    '#send-message', '#form-status', '#year', '#request-id', '#recaptcha-container',
+    '#contact-name', '#contact-email', '#contact-company', '#contact-message', '#fax-number',
+  ].map(id => [id, {
+    dataset: {},
+    textContent: '',
+    disabled: id === '#send-message',
+    value: '',
+    children: [],
+    replaceChildren(...children) { this.children = children; },
+    addEventListener: (type, callback) => { events[type] = callback; },
+  }]));
+  nodes.get('#contact-name').value = 'Hiring Manager';
+  nodes.get('#contact-email').value = 'hm@example.com';
+  nodes.get('#contact-message').value = 'Interested in chatting about a backend role.';
+
+  let resetCalls = 0;
   const form = {
     action: '',
+    reset() { resetCalls += 1; },
     append(field) {
       fields.set(field.name, field);
     },
@@ -68,6 +76,8 @@ function app(config = {}, IntersectionObserver) {
   };
   vm.runInNewContext(source, {
     window,
+    URLSearchParams,
+    fetch: fetchImpl,
     crypto: { randomUUID: () => `request-${++serial}` },
     document: {
       documentElement: root,
@@ -83,6 +93,7 @@ function app(config = {}, IntersectionObserver) {
     windowEvents,
     scripts,
     resets,
+    resetCalls: () => resetCalls,
     root,
     events,
     fields,
@@ -93,22 +104,31 @@ function app(config = {}, IntersectionObserver) {
 
 const live = { endpoint: 'https://script.google.com/macros/s/EXAMPLE_DEPLOYMENT/exec', recaptchaSiteKey: 'public-test-sitekey' };
 
-test('defers Google until the form approaches or receives focus and loads it only once', () => {
+test('defers Google until the form approaches or receives focus and loads it only once', async () => {
   for (const trigger of ['viewport', 'focus']) {
     let intersect;
     let observed;
     let disconnected = false;
+    const fetchCalls = [];
     const a = app(live, class {
       constructor(callback) { intersect = callback; }
       observe(target) { observed = target; }
       disconnect() { disconnected = true; }
+    }, async (url, init) => {
+      fetchCalls.push({ url, init });
+      return {
+        ok: true,
+        async json() {
+          return { status: 'success', heading: 'Message received', detail: 'Thanks — your message was received.' };
+        },
+      };
     });
     assert.equal(observed, a.nodes.get('#contact-form'));
     assert.equal(a.scripts.length, 0);
     intersect([{ isIntersecting: false }]);
     assert.equal(a.scripts.length, 0);
     let prevented = false;
-    a.events.submit({ preventDefault: () => { prevented = true; } });
+    await a.events.submit({ preventDefault: () => { prevented = true; } });
     assert.equal(prevented, true);
     if (trigger === 'viewport') intersect([{ isIntersecting: true }]);
     else a.events.focusin();
@@ -121,16 +141,45 @@ test('defers Google until the form approaches or receives focus and loads it onl
     a.window.onRecaptchaReady();
     a.options().callback('valid-server-verified-token');
     prevented = false;
-    a.events.submit({ preventDefault: () => { prevented = true; } });
-    assert.equal(prevented, false);
-    assert.match(a.nodes.get('#form-status').textContent, /Sending/);
+    await a.events.submit({ preventDefault: () => { prevented = true; } });
+    assert.equal(prevented, true);
+    assert.equal(fetchCalls.length, 1);
+    assert.equal(fetchCalls[0].init.body.get('response'), 'json');
+    assert.equal(a.nodes.get('#form-status').dataset.state, 'success');
+    assert.match(a.nodes.get('#form-status').textContent, /Message received/);
+    assert.equal(a.resetCalls(), 1);
+    assert.equal(a.nodes.get('#request-id').value, 'request-2');
+    assert.equal(a.nodes.get('#send-message').disabled, true);
   }
 });
 
-test('review mode makes no third-party request and prevents form submission', () => {
+test('never simulates success when backend returns failure or network fails', async () => {
+  const failing = app(live, undefined, async () => ({
+    ok: true,
+    async json() {
+      return { status: 'failure', heading: 'Unable to send', detail: 'We could not submit your message.' };
+    },
+  }));
+  failing.window.onRecaptchaReady();
+  failing.options().callback('valid-token');
+  await failing.events.submit({ preventDefault() {} });
+  assert.equal(failing.nodes.get('#form-status').dataset.state, 'error');
+  assert.match(failing.nodes.get('#form-status').textContent, /could not submit/i);
+  assert.equal(failing.resetCalls(), 0);
+  assert.equal(failing.resets.length, 1);
+
+  const offline = app(live, undefined, async () => { throw new Error('network down'); });
+  offline.window.onRecaptchaReady();
+  offline.options().callback('valid-token');
+  await offline.events.submit({ preventDefault() {} });
+  assert.equal(offline.nodes.get('#form-status').dataset.state, 'error');
+  assert.equal(offline.resetCalls(), 0);
+});
+
+test('review mode makes no third-party request and prevents form submission', async () => {
   const a = app();
   let prevented = false;
-  a.events.submit({ preventDefault: () => { prevented = true; } });
+  await a.events.submit({ preventDefault: () => { prevented = true; } });
   assert.equal(prevented, true);
   assert.equal(a.nodes.get('#send-message').disabled, true);
   assert.equal(a.scripts.length, 0);

@@ -22,15 +22,44 @@ function setChallengeToken(token) {
   challengeToken = typeof token === 'string' ? token : '';
 }
 
-function requireChallenge(text) {
+function requireChallenge(text, state = '') {
   challengeToken = '';
   button.disabled = true;
-  message(text);
+  message(text, state);
 }
 
 function recaptchaSize() {
   return typeof window.matchMedia === 'function' &&
       window.matchMedia('(max-width: 344px)').matches ? 'compact' : 'normal';
+}
+
+function resetCaptcha() {
+  challengeToken = '';
+  button.disabled = true;
+  const requestIdField = document.querySelector('#request-id');
+  if (requestIdField) requestIdField.value = crypto.randomUUID();
+  if (window.grecaptcha && window.grecaptcha.enterprise && widgetId !== undefined) {
+    window.grecaptcha.enterprise.reset(widgetId);
+  }
+}
+
+function fieldValue(selector) {
+  const el = document.querySelector(selector);
+  return el && typeof el.value === 'string' ? el.value : '';
+}
+
+function buildPayload() {
+  const params = new URLSearchParams();
+  params.set('name', fieldValue('#contact-name'));
+  params.set('email', fieldValue('#contact-email'));
+  params.set('company', fieldValue('#contact-company'));
+  params.set('message', fieldValue('#contact-message'));
+  params.set('fax_number', fieldValue('#fax-number'));
+  params.set('lang', 'en');
+  params.set('request_id', fieldValue('#request-id'));
+  params.set('g-recaptcha-response', challengeToken);
+  params.set('response', 'json');
+  return params;
 }
 
 function renderRecaptcha() {
@@ -107,20 +136,46 @@ if (configured()) {
   }
 }
 
-form.addEventListener('submit', (event) => {
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
   if (!configured()) {
-    event.preventDefault();
     message('The contact form is currently unavailable. Please use the email link to get in touch.');
     return;
   }
   if (!challengeToken) {
-    event.preventDefault();
     requireChallenge('Please complete the spam check before sending.');
     return;
   }
+  if (typeof fetch !== 'function') {
+    form.submit();
+    return;
+  }
+
   button.disabled = true;
   message('Sending your message…');
-  // Native form navigation lets Apps Script confirm receipt without a CORS proxy.
+  try {
+    const response = await fetch(config.endpoint, {
+      method: 'POST',
+      body: buildPayload(),
+      redirect: 'follow',
+    });
+    if (!response.ok) throw new Error('Request failed');
+    const data = await response.json();
+    if (['success', 'duplicate', 'saved'].includes(data && data.status)) {
+      if (typeof form.reset === 'function') form.reset();
+      resetCaptcha();
+      message(`${data.heading} — ${data.detail}`, 'success');
+      return;
+    }
+    resetCaptcha();
+    message(
+      (data && data.detail) || 'We could not submit your message. Please try again later or use the email link.',
+      'error',
+    );
+  } catch {
+    resetCaptcha();
+    message('We could not submit your message. Please try again later or use the email link.', 'error');
+  }
 });
 
 window.addEventListener('pageshow', (event) => {
