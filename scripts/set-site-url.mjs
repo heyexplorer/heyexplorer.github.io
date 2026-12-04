@@ -1,4 +1,5 @@
 import { readFile, writeFile, rm } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 
 const url = process.argv[2]?.replace(/\/$/, '');
 const allowed = [
@@ -18,4 +19,11 @@ for (const file of ['index.html', 'privacy.html', 'robots.txt', 'sitemap.xml']) 
 const cname = new URL('../site/CNAME', import.meta.url);
 if (url === 'https://prkhr.me') await writeFile(cname, 'prkhr.me\n');
 else await rm(cname, { force: true });
+if (
+  existsSync(new URL('../blog', import.meta.url)) &&
+  existsSync(new URL('./build-blog.mjs', import.meta.url))
+) {
+  const { buildBlog } = await import('./build-blog.mjs');
+  await buildBlog();
+}
 console.log(`Canonical, structured data, sharing URLs, sitemap, robots and CNAME now use ${url}/.`);

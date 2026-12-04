@@ -51,8 +51,9 @@ test('crawling files use the live canonical and keep the privacy page out of the
   assert.ok(robots.includes(`Sitemap: ${canonical}sitemap.xml`));
   assert.match(robots, /Allow: \//);
   assert.ok(sitemap.includes(`<loc>${canonical}</loc>`));
+  assert.ok(sitemap.includes(`<loc>${canonical}blog/</loc>`));
   assert.ok(sitemap.includes(`<lastmod>${graph.find(node => node['@type'] === 'ProfilePage').dateModified}</lastmod>`));
-  assert.equal((sitemap.match(/<loc>/g) || []).length, 1);
+  assert.ok((sitemap.match(/<loc>/g) || []).length >= 2);
   assert.doesNotMatch(sitemap, /privacy|\.pdf/);
   assert.match(await readFile(new URL('privacy.html', site), 'utf8'), /name="robots" content="noindex"/);
   if (canonical === 'https://prkhr.me/') assert.equal(await readFile(new URL('CNAME', site), 'utf8'), 'prkhr.me\n');

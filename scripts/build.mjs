@@ -1,6 +1,7 @@
 import { copyFile, mkdir, readdir, rm, stat, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { buildBlog } from './build-blog.mjs';
 
 async function copyDir(src, dest) {
   await mkdir(dest, { recursive: true });
@@ -16,6 +17,7 @@ async function copyDir(src, dest) {
 }
 
 const root = fileURLToPath(new URL('../', import.meta.url));
+await buildBlog();
 await rm(`${root}dist`, { recursive: true, force: true });
 await copyDir(`${root}site`, `${root}dist`);
 await writeFile(`${root}dist/.nojekyll`, '');

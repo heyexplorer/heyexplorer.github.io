@@ -17,7 +17,11 @@ npm test
 npm run build
 ```
 
-Only `site/` is copied to `dist/`. Backend Apps Script code, CV HTML source, tests, and setup docs are never published in `dist/`.
+Only `site/` is copied to `dist/`. Backend Apps Script code, Markdown sources, CV HTML source, tests, and setup docs are never published in `dist/`.
+
+## Writing Blog Posts
+
+Add a `.md` file to [blog/](blog/README.md) with `title`, `date`, `category`, and `summary` frontmatter. `npm run build` (and GitHub Actions on push) compiles all posts into `site/blog/`, updates the homepage `04 / Writing` section, and refreshes `site/sitemap.xml`.
 
 ## Contact Form (Free: reCAPTCHA + Google Sheet DB + Email Alerts)
 
