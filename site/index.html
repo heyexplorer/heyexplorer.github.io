@@ -170,12 +170,13 @@
           <p class="work-tech">Python / Django / Redis / Postgres / PgBouncer</p>
         </article>
         <article class="featured-project">
-          <p class="featured-project-meta">Edge Auth &amp; Platform · Nference</p>
-          <h3>HAProxy Lua Auth &amp; Tooling SSO</h3>
-          <p class="featured-story">Moved auth verification directly into HAProxy using Lua to eliminate extra login
-            hops for premium tenants, and wrote a microservice syncing login, ACLs, and users for GitLab, Discourse, and
-            Grist with central auth.</p>
-          <p class="work-tech">Lua / HAProxy / Golang / gRPC / Kubernetes</p>
+          <p class="featured-project-meta">Platform Auth · Nference</p>
+          <h3>Centralized Platform Auth</h3>
+          <p class="featured-story">Introduced, deployed, and managed GitLab, Discourse, and Grist as platform tools
+            across hospital AMCs, integrating their login, ACLs, and user management with the centralized auth service
+            via a dedicated microservice. Also built independent Lua-based auth logic in HAProxy to eliminate redundant
+            login hops for premium AMCs.</p>
+          <p class="work-tech">Python / Golang / Lua / HAProxy / Docker / Kubernetes</p>
         </article>
         <article class="featured-project">
           <p class="featured-project-meta">Systems · Juniper Networks</p>
@@ -256,10 +257,10 @@
                   tuning, and PgBouncer.</li>
                 <li>Implemented tenant-aware RBAC, JWT management, and session revocation for fine-grained multi-tenant
                   hospital access control.</li>
-                <li>Wrote independent Lua auth logic inside HAProxy, removing redundant login hops for premium AMCs.
-                </li>
-                <li>Deployed GitLab, Discourse, and Grist across AMCs and integrated their login, ACLs, and user sync
-                  with central auth via a dedicated microservice.</li>
+                <li>Built independent Lua-based auth logic in HAProxy, removing redundant login hops for premium AMCs.</li>
+                <li>Introduced, deployed, and managed GitLab, Discourse, and Grist as platform tools across AMCs,
+                  integrating their login, ACL, and user management with the centralized auth service through a
+                  dedicated microservice.</li>
                 <li>Built a production RAG service for healthcare docs using chunking, hybrid search (Dense + BM25),
                   re-ranking, and Redis semantic caching behind strict clinical RBAC.</li>
                 <li>Worked with the Cohort Visualizer team on Federated Analytics across structured and unstructured AMC
