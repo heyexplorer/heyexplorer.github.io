@@ -4,7 +4,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Prakhar Pandey — Sr. Software Engineer in Bengaluru. Authentication infrastructure, low-latency backends, and distributed systems in C++, Go, and Python.">
+  <meta name="description"
+    content="Prakhar Pandey — Sr. Software Engineer in Bengaluru. Authentication infrastructure, low-latency backends, and distributed systems in C++, Go, and Python.">
   <meta name="author" content="Prakhar Pandey">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#f7f6f0">
@@ -14,7 +15,8 @@
   <link rel="canonical" href="https://prakharpandey999.github.io/prkhr.github.io/">
   <meta property="og:site_name" content="Prakhar Pandey">
   <meta property="og:title" content="Prakhar Pandey — Sr. Software Engineer">
-  <meta property="og:description" content="Authentication infrastructure, low-latency backend services, and distributed systems. Sr. Software Engineer at Nference, previously Juniper Networks.">
+  <meta property="og:description"
+    content="Authentication infrastructure, low-latency backend services, and distributed systems. Sr. Software Engineer at Nference, previously Juniper Networks.">
   <meta property="og:type" content="profile">
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://prakharpandey999.github.io/prkhr.github.io/">
@@ -111,7 +113,9 @@
         <p class="eyebrow"><span class="location-mark" aria-hidden="true"></span> Bengaluru, India</p>
         <h1 id="hero-title">Prakhar<br> <em>Pandey</em></h1>
         <p class="hero-role">Sr. Software Engineer.<br>Auth, backend &amp; distributed systems.</p>
-        <p class="hero-description">I build authentication infrastructure and low-latency backend services at Nference, cutting auth latency from 300ms to under 50ms. Previously wrote system software for Juniper Branch SRX routers.</p>
+        <p class="hero-description">I build authentication infrastructure and low-latency backend services at Nference,
+          cutting auth latency from 300ms to under 50ms. Previously wrote system software for Juniper Branch SRX
+          routers.</p>
         <div class="hero-actions">
           <a class="button" href="assets/cv-one-page.pdf?v=20261204b" target="_blank" rel="noopener"
             aria-label="Download CV (PDF)">Download CV <span aria-hidden="true">↗</span></a>
@@ -137,9 +141,16 @@
         <a class="aside-link" href="#work">Explore selected work <span aria-hidden="true">↓</span></a>
       </aside>
       <div class="hero-facts" role="group" aria-label="Experience at a glance">
-        <div><strong>4<span>+</span></strong><p>years building backend &amp; systems software</p></div>
-        <div><strong>&lt;50<span>ms</span></strong><p>auth latency, down from 300ms<br><span class="contribution-note">~95% fewer auth errors via cache gateway &amp; PgBouncer</span></p></div>
-        <div class="language-fact"><strong>C++ · Go · Python</strong><p>core systems &amp; backend languages</p></div>
+        <div><strong><span>~</span>5</strong>
+          <p>years building backend &amp; systems software</p>
+        </div>
+        <div><strong>&lt;50<span>ms</span></strong>
+          <p>auth latency, down from 300ms<br><span class="contribution-note">~95% fewer auth errors via cache gateway
+              &amp; PgBouncer</span></p>
+        </div>
+        <div class="language-fact"><strong>C++ · Go · Python</strong>
+          <p>core systems &amp; backend languages</p>
+        </div>
       </div>
     </section>
 
@@ -153,19 +164,25 @@
         <article class="featured-project">
           <p class="featured-project-meta">Auth &amp; Performance · Nference</p>
           <h3>Unified SSO &amp; &lt;50ms Auth Gateway</h3>
-          <p class="featured-story">Built the central Django auth service (OTP, TOTP, SSO, password) and tenant-aware RBAC with JWT/session revocation across hospital networks. Added a cache gateway, WSGI/DB tuning, and PgBouncer to drop latency from 300ms to under 50ms with ~95% fewer errors.</p>
+          <p class="featured-story">Built the central Django auth service (OTP, TOTP, SSO, password) and tenant-aware
+            RBAC with JWT/session revocation across hospital networks. Added a cache gateway, WSGI/DB tuning, and
+            PgBouncer to drop latency from 300ms to under 50ms with ~95% fewer errors.</p>
           <p class="work-tech">Python / Django / Redis / Postgres / PgBouncer</p>
         </article>
         <article class="featured-project">
           <p class="featured-project-meta">Edge Auth &amp; Platform · Nference</p>
           <h3>HAProxy Lua Auth &amp; Tooling SSO</h3>
-          <p class="featured-story">Moved auth verification directly into HAProxy using Lua to eliminate extra login hops for premium tenants, and wrote a microservice syncing login, ACLs, and users for GitLab, Discourse, and Grist with central auth.</p>
+          <p class="featured-story">Moved auth verification directly into HAProxy using Lua to eliminate extra login
+            hops for premium tenants, and wrote a microservice syncing login, ACLs, and users for GitLab, Discourse, and
+            Grist with central auth.</p>
           <p class="work-tech">Lua / HAProxy / Golang / gRPC / Kubernetes</p>
         </article>
         <article class="featured-project">
           <p class="featured-project-meta">Systems · Juniper Networks</p>
           <h3>Branch SRX &amp; CloudX Telemetry</h3>
-          <p class="featured-story">Worked on the Branch SRX platform team owning switches, routers, and security devices. Shipped High Availability features, the Berkeley NPI upgrade (BSD6 to BSD12), CloudX real-time telemetry, and cross-platform CLI commands.</p>
+          <p class="featured-story">Worked on the Branch SRX platform team owning switches, routers, and security
+            devices. Shipped High Availability features, the Berkeley NPI upgrade (BSD6 to BSD12), CloudX real-time
+            telemetry, and cross-platform CLI commands.</p>
           <p class="work-tech">C / C++ / JunOS / Linux / High Availability</p>
         </article>
       </div>
@@ -176,7 +193,9 @@
             <div>
               <h3>Healthcare RAG Service &amp; Federated Analytics</h3>
               <p class="work-meta">Nference · Nov 2024 – Present</p>
-              <p>Built a production RAG service for clinical docs with chunking, hybrid search (Dense + BM25), re-ranking, and Redis semantic caching behind strict RBAC over patient data. Also partnered with the Cohort Visualizer team on Federated Analytics across AMCs.</p>
+              <p>Built a production RAG service for clinical docs with chunking, hybrid search (Dense + BM25),
+                re-ranking, and Redis semantic caching behind strict RBAC over patient data. Also partnered with the
+                Cohort Visualizer team on Federated Analytics across AMCs.</p>
               <p class="work-tech">Python / Dense + BM25 / Redis / RBAC / Kafka / GCP / Azure</p>
             </div>
           </article>
@@ -184,7 +203,9 @@
             <div>
               <h3>Admin, Hire &amp; 700K+ MAU Compiler</h3>
               <p class="work-meta">Scaler Academy / InterviewBit · Jan 2022 – Sep 2022</p>
-              <p>Worked on Admin and Hire (100+ recruiters, 60+ jobs, 1,300+ candidates) and the Standalone Compiler serving 700K+ monthly users. Built dynamic Success Stories with query optimizations and migrated Metabase SQL queries to Redshift.</p>
+              <p>Worked on Admin and Hire (100+ recruiters, 60+ jobs, 1,300+ candidates) and the Standalone Compiler
+                serving 700K+ monthly users. Built dynamic Success Stories with query optimizations and migrated
+                Metabase SQL queries to Redshift.</p>
               <p class="work-tech">Ruby on Rails / React.js / MySQL / Redis / Sidekiq / AWS</p>
             </div>
           </article>
@@ -192,7 +213,8 @@
             <div>
               <h3>Story Publishing Web Application</h3>
               <p class="work-meta">Project · May 2021 – Jun 2021</p>
-              <p>Multi-user publishing app secured with Google OAuth and Passport.js, with Public/Private story visibility controls and REST APIs.</p>
+              <p>Multi-user publishing app secured with Google OAuth and Passport.js, with Public/Private story
+                visibility controls and REST APIs.</p>
               <p class="work-tech">Node.js / Express.js / MongoDB / Google OAuth / Passport.js</p>
             </div>
           </article>
@@ -200,7 +222,8 @@
             <div>
               <h3>Sign Language to Speech Conversion</h3>
               <p class="work-meta">Project · Jan 2021 – Apr 2021</p>
-              <p>Converts American Sign Language gestures from camera input into speech, adding a Hunspell spell checker and an extra CNN layer for higher accuracy.</p>
+              <p>Converts American Sign Language gestures from camera input into speech, adding a Hunspell spell checker
+                and an extra CNN layer for higher accuracy.</p>
               <p class="work-tech">Python / OpenCV / TensorFlow / CNN / Hunspell</p>
             </div>
           </article>
@@ -210,7 +233,10 @@
 
     <section class="experience-section" id="experience" aria-labelledby="experience-title">
       <div class="wrap section">
-        <div class="section-heading"><p class="eyebrow">02 / Experience</p><h2 id="experience-title">Where I’ve built<br>production systems.</h2></div>
+        <div class="section-heading">
+          <p class="eyebrow">02 / Experience</p>
+          <h2 id="experience-title">Where I’ve built<br>production systems.</h2>
+        </div>
         <div class="career-list">
           <article class="career-row">
             <div class="career-meta">
@@ -224,13 +250,20 @@
               <h3>Sr. Software Engineer<span class="sr-only"> — Nference</span></h3>
               <p class="career-grade">Best Performing Employee (Apr – Jun 2025) among 400+ employees</p>
               <ul>
-                <li>Built a unified authentication &amp; authorization service (Django) supporting email/SMS OTP, TOTP, SSO, and password logins across multiple hospital AMCs.</li>
-                <li>Cut auth latency from 300ms to under 50ms and reduced errors by ~95% using a cache gateway, DB/WSGI tuning, and PgBouncer.</li>
-                <li>Implemented tenant-aware RBAC, JWT management, and session revocation for fine-grained multi-tenant hospital access control.</li>
-                <li>Wrote independent Lua auth logic inside HAProxy, removing redundant login hops for premium AMCs.</li>
-                <li>Deployed GitLab, Discourse, and Grist across AMCs and integrated their login, ACLs, and user sync with central auth via a dedicated microservice.</li>
-                <li>Built a production RAG service for healthcare docs using chunking, hybrid search (Dense + BM25), re-ranking, and Redis semantic caching behind strict clinical RBAC.</li>
-                <li>Worked with the Cohort Visualizer team on Federated Analytics across structured and unstructured AMC patient data.</li>
+                <li>Built a unified authentication &amp; authorization service (Django) supporting email/SMS OTP, TOTP,
+                  SSO, and password logins across multiple hospital AMCs.</li>
+                <li>Cut auth latency from 300ms to under 50ms and reduced errors by ~95% using a cache gateway, DB/WSGI
+                  tuning, and PgBouncer.</li>
+                <li>Implemented tenant-aware RBAC, JWT management, and session revocation for fine-grained multi-tenant
+                  hospital access control.</li>
+                <li>Wrote independent Lua auth logic inside HAProxy, removing redundant login hops for premium AMCs.
+                </li>
+                <li>Deployed GitLab, Discourse, and Grist across AMCs and integrated their login, ACLs, and user sync
+                  with central auth via a dedicated microservice.</li>
+                <li>Built a production RAG service for healthcare docs using chunking, hybrid search (Dense + BM25),
+                  re-ranking, and Redis semantic caching behind strict clinical RBAC.</li>
+                <li>Worked with the Cohort Visualizer team on Federated Analytics across structured and unstructured AMC
+                  patient data.</li>
               </ul>
               <p class="career-tech">C++ · Golang · Python · Lua · gRPC · Protobuf · Redis · Postgres · HAProxy · Kafka
                 · Docker · Kubernetes · GCP · Azure</p>
@@ -248,7 +281,8 @@
               <h3>Software Engineer 2<span class="sr-only"> — Juniper Networks</span></h3>
               <p class="career-grade">Branch SRX Platform Team (switches, routers, security)</p>
               <ul>
-                <li>Owned system-level software on the Branch SRX platform team for Juniper switches, routers, and security devices.</li>
+                <li>Owned system-level software on the Branch SRX platform team for Juniper switches, routers, and
+                  security devices.</li>
                 <li>Worked on High Availability infrastructure and the Berkeley NPI OS upgrade from BSD6 to BSD12.</li>
                 <li>Brought up CloudX telemetry on branch SRX devices for real-time monitoring.</li>
                 <li>Added and optimized universal JunOS CLI commands across multiple hardware platforms.</li>
@@ -270,9 +304,11 @@
               <h3>Software Development Intern<span class="sr-only"> — Scaler Academy / InterviewBit</span></h3>
               <p class="career-grade">Admin, Hire &amp; Standalone Compiler Platforms</p>
               <ul>
-                <li>Worked on Admin &amp; Hire (100+ recruiters, 60+ jobs, 1,300+ enrolled candidates) and the Standalone Compiler serving 700K+ monthly users.</li>
+                <li>Worked on Admin &amp; Hire (100+ recruiters, 60+ jobs, 1,300+ enrolled candidates) and the
+                  Standalone Compiler serving 700K+ monthly users.</li>
                 <li>Built admin workflows for solution resets and TA evaluation assignments.</li>
-                <li>Shipped a filterable Success Stories page with DB optimizations and migrated Metabase analytics queries to Redshift.</li>
+                <li>Shipped a filterable Success Stories page with DB optimizations and migrated Metabase analytics
+                  queries to Redshift.</li>
               </ul>
               <p class="career-tech">Ruby on Rails · React.js · MySQL · Redis · Sidekiq · Docker · AWS · Git · Asana ·
                 Cypress · RSpec · Postman</p>
