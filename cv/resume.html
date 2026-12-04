@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Prakhar Pandey — Resume</title>
+  <style>
+    @font-face { font-family:Inter; font-style:normal; font-weight:400 800; src:url(../site/fonts/inter.woff2) format("woff2"); }
+    @font-face { font-family:Newsreader; font-style:normal; font-weight:400; src:url(../site/fonts/newsreader-regular.woff2) format("woff2"); }
+    @page { size: A4; margin: 8mm 11mm; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", Helvetica, Arial, sans-serif;
+      color: #182d29;
+      background: #fff;
+      font-size: 8.15pt;
+      line-height: 1.26;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: #124c43; text-decoration: none; }
+    .header { border-bottom: 1.5px solid #124c43; padding-bottom: 4px; margin-bottom: 5px; }
+    .name-row { display: flex; align-items: baseline; gap: 10px; }
+    h1 { margin: 0; font-family: Newsreader, Georgia, serif; font-size: 19pt; font-weight: 400; letter-spacing: -0.03em; color: #182d29; }
+    .subtitle { font-size: 10pt; font-weight: 600; color: #124c43; }
+    .contact-line { margin-top: 2px; font-size: 8pt; color: #5d685f; display: flex; flex-wrap: wrap; gap: 8px; }
+    h2 {
+      margin: 6px 0 3px;
+      font-size: 8.2pt;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #124c43;
+      border-bottom: 1px solid #d5dad1;
+      padding-bottom: 1px;
+    }
+    p { margin: 0 0 2.5px; }
+    .role-head { display: flex; justify-content: space-between; align-items: baseline; margin-top: 4px; font-size: 8.5pt; }
+    .role-head strong { color: #182d29; }
+    .role-meta { color: #5d685f; font-size: 7.8pt; }
+    ul { margin: 1.5px 0 2.5px; padding-left: 14px; }
+    li { margin-bottom: 1.2px; }
+    .tech { font-size: 7.6pt; color: #124c43; margin-bottom: 3px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="name-row">
+      <h1>Prakhar Pandey</h1>
+      <span class="subtitle">Sr. Software Engineer</span>
+    </div>
+    <div class="contact-line">
+      <span>Bengaluru, India</span>
+      <span>·</span>
+      <a href="mailto:sakshampandey15900@gmail.com">sakshampandey15900@gmail.com</a>
+      <span>·</span>
+      <a href="https://prakharpandey999.github.io/prkhr.github.io/">prakharpandey999.github.io/prkhr.github.io</a>
+      <span>·</span>
+      <a href="https://www.linkedin.com/in/prakharpandey07">linkedin.com/in/prakharpandey07</a>
+      <span>·</span>
+      <a href="https://github.com/prakharPANDEY999">github.com/prakharPANDEY999</a>
+    </div>
+  </header>
+
+  <section>
+    <h2>Summary</h2>
+    <p>Senior Software Engineer specializing in <strong>Distributed Systems, Authentication &amp; Security Infrastructure</strong>, and <strong>Production AI/RAG Pipelines</strong>, combining deep <strong>C++/Go/Python</strong> and cloud-native expertise with a focus on <strong>Scalability, High Availability</strong>, and <strong>Low-Latency Architecture</strong>. Execution-driven and product-minded, with a track record of <strong>3–4x latency improvements</strong> and scaling <strong>multi-tenant enterprise platforms</strong>.</p>
+  </section>
+
+  <section>
+    <h2>Professional Experience</h2>
+
+    <div class="role-head">
+      <div><strong>Nference</strong> · Sr. Software Engineer</div>
+      <div class="role-meta">Nov 24 – Present | Bengaluru, India</div>
+    </div>
+    <ul>
+      <li>Designed and delivered a <strong>unified authentication and authorization service (Django)</strong> supporting OTP (email/SMS), TOTP, SSO, and password flows – enabling seamless client access across multiple AMCs (hospitals) through a single sign-on experience.</li>
+      <li>Improved user onboarding and Auth service reliability by introducing a cache gateway, DB/WSGI optimizations, and PgBouncer, <strong>reducing error rates by ~95% and improving P50/P95/P99 latency by 3–4x</strong>.</li>
+      <li>Established <strong>tenant-aware RBAC and token management</strong> (JWT/session revocation), strengthening data security and enabling onboarding of multi-tenant clients requiring fine-grained access control across AMCs.</li>
+      <li>Introduced, deployed, and managed <strong>GitLab, Discourse, Grist</strong> as platform tools across AMCs, integrating their login, ACL, and user management with the centralized auth service through a dedicated microservice.</li>
+      <li>Identified &amp; developed independent <strong>Lua-based auth logic in HAProxy</strong>, removing redundant login hops in premium AMCs.</li>
+      <li>Engineered a <strong>production RAG service</strong> for healthcare documentation with chunking, hybrid search (Dense + BM25), re-ranking, and Redis semantic caching, reducing response latency while enforcing strict RBAC controls over sensitive clinical data.</li>
+      <li>Worked with the Cohort Visualizer team to enable <strong>Federated Analytics</strong> across AMCs structured and unstructured patient data.</li>
+    </ul>
+    <p class="tech">TECH STACK – C++ | Golang | Python | Lua | gRPC | Protobuf | Redis | Postgres | HAProxy | Kafka | Docker | Kubernetes | GCP | Azure</p>
+
+    <div class="role-head">
+      <div><strong>Juniper Networks</strong> · Software Engineer 2</div>
+      <div class="role-meta">Oct 22 – Oct 24 | Bengaluru, India</div>
+    </div>
+    <ul>
+      <li>Part of the <strong>Branch SRX platform team</strong> which owns the software development for all SRX devices (switches, routers, security).</li>
+      <li>Contributed actively in <strong>High Availability infrastructure</strong> and <strong>Berkeley NPI</strong> (OS upgrade from BSD6 to BSD12).</li>
+      <li>Brought up support for <strong>CloudX telemetry infrastructure</strong> on branch SRX devices, enhancing real-time monitoring capabilities.</li>
+      <li>Added and optimised various <strong>CLI</strong> used universally across multiple platforms, improving overall user experience.</li>
+      <li>Elevated <strong>code coverage process</strong> by leading sessions and demos to enhance software quality across teams in Juniper.</li>
+      <li>Involved in <strong>Design and Architecture</strong> of various features, developing system-level software for networking platforms.</li>
+    </ul>
+    <p class="tech">TECH STACK – C/C++ | Bash | Linux | VM | Jenkins | JunOS | Operating System | Computer Networking</p>
+
+    <div class="role-head">
+      <div><strong>Scaler Academy / InterviewBit</strong> · Software Development Intern</div>
+      <div class="role-meta">Jan 22 – Sep 22 | Bengaluru, India</div>
+    </div>
+    <ul>
+      <li>Contributed to the <strong>Admin and Hire platforms</strong> (100+ recruiters, 60+ jobs, 1,300+ enrolled candidates) and the <strong>Standalone Compiler</strong> serving 700K+ monthly users.</li>
+      <li>Developed admin-side functionalities including solution resets and TA evaluation assignments, improving operational flows.</li>
+      <li>Built a full-stack <strong>Success Stories</strong> page with dynamic filters and DB optimizations; migrated SQL queries to Redshift in Metabase.</li>
+    </ul>
+    <p class="tech">TECH STACK – Ruby on Rails | React.js | MySQL | Redis | Sidekiq | Docker | AWS | Git | Asana | Cypress | RSpec | Postman</p>
+  </section>
+
+  <section>
+    <h2>Projects</h2>
+    <div class="grid-2">
+      <div>
+        <div class="role-head" style="margin-top:2px"><strong>Story Publishing Web Application</strong><span class="role-meta">May 21 – Jun 21</span></div>
+        <ul>
+          <li>Multi-user app secured with <strong>Google OAuth</strong> enabling users to create and share stories with <strong>Public/Private</strong> controls.</li>
+        </ul>
+        <p class="tech">Node.js | Express.js | MongoDB | REST API | Passport.js</p>
+      </div>
+      <div>
+        <div class="role-head" style="margin-top:2px"><strong>Sign Language to Speech Conversion</strong><span class="role-meta">Jan 21 – Apr 21</span></div>
+        <ul>
+          <li>Converts American Sign Language gestures into speech from camera input; added Hunspell spell checker and an extra CNN layer.</li>
+        </ul>
+        <p class="tech">Python | OpenCV | Hunspell | TensorFlow | CNN</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Skills</h2>
+    <p><strong>Languages, Frameworks &amp; Data:</strong> C++ | Go | Python | Lua | Django | Flask | Node.js | Express.js | ROR | React.js | gRPC | Protobuf | REST APIs | PostgreSQL | MySQL | MongoDB | Redis | Elasticsearch | Kafka | Spark</p>
+    <p><strong>Infrastructure &amp; Core Concepts:</strong> Docker | Kubernetes | HAProxy | GCP | Azure | AWS | Prometheus | Grafana | Linux | Git | Jenkins | Distributed Systems | Microservices | Low Latency | High Availability | Auth &amp; Security (SSO, OAuth, JWT, RBAC, IAM) | CI/CD | Computer Networking</p>
+  </section>
+
+  <section>
+    <h2>Achievements &amp; Education</h2>
+    <ul>
+      <li><strong>Best Performing Employee (Apr – Jun 2025):</strong> Awarded as the best performing employee in the organization of 400+ employees.</li>
+      <li><strong>ACM-ICPC India, Regionals Online Round 2020–21:</strong> Secured 904th rank among 4,393 teams · <strong>1000+ problems</strong> across LeetCode, CodeChef, SPOJ.</li>
+      <li><strong>Institute of Engineering &amp; Technology, Lucknow</strong> — B.Tech in Information Technology (8.3/10), Aug 2018 – May 2022.</li>
+    </ul>
+  </section>
+</body>
+</html>

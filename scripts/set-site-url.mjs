@@ -1,0 +1,21 @@
+import { readFile, writeFile, rm } from 'node:fs/promises';
+
+const url = process.argv[2]?.replace(/\/$/, '');
+const allowed = [
+  'https://prakharpandey999.github.io/prkhr.github.io',
+  'https://prakharpandey999.github.io',
+  'https://prkhr.me',
+];
+if (!allowed.includes(url)) {
+  throw new Error(`Use one of: ${allowed.join(', ')}`);
+}
+const pattern = /https:\/\/(?:prakharpandey999\.github\.io\/prkhr\.github\.io|prakharpandey999\.github\.io|prkhr\.me)\//gi;
+for (const file of ['index.html', 'privacy.html', 'robots.txt', 'sitemap.xml']) {
+  const path = new URL(`../site/${file}`, import.meta.url);
+  const content = await readFile(path, 'utf8');
+  await writeFile(path, content.replaceAll(pattern, `${url}/`));
+}
+const cname = new URL('../site/CNAME', import.meta.url);
+if (url === 'https://prkhr.me') await writeFile(cname, 'prkhr.me\n');
+else await rm(cname, { force: true });
+console.log(`Canonical, structured data, sharing URLs, sitemap, robots and CNAME now use ${url}/.`);

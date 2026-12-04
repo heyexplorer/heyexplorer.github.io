@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://prakharpandey999.github.io/prkhr.github.io/sitemap.xml

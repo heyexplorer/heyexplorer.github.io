@@ -1,0 +1,13 @@
+{
+  "name": "prakhar-pandey-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=15" },
+  "scripts": {
+    "dev": "node scripts/preview.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/test.mjs",
+    "check:live": "node scripts/check-live-config.mjs"
+  }
+}
